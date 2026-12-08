@@ -66,7 +66,7 @@ moment each one fires:
 | `knocked-out` | The applicant is stopped: the first Membership answer is "not a member", or another Membership question or the Eligibility page (age, state, or questions set per association) stops them. The message shows and Next stays disabled ([decision 17](../open-questions.md), answered). Not every site asks the membership question, and on a few a "no" does not stop the applicant: then nothing fires here. The answer itself is a [Click Interaction](click-interaction.md#tracked-controls) | Membership; Eligibility | each time it is shown | none | its own hit | Recommended |
 | `resumed` | The first application page after a resume (code accepted, or Continue Application on the welcome-back page) | the first restored page | once per resume | the cart at that moment | with the page view | Recommended |
 | `esign-started` | Next on the Signature page, as the visitor leaves for DocuSign | Signature | once per Next | none | its own hit | Recommended (Signature counts the page, not leaving it) |
-| `advisor-confirmation-sent` | The advisor's "Application sent successfully" page shows | advisor portal | every view | none | with the page view | Your reports: Advisor Confirmation |
+| `advisor-confirmation-sent` | The advisor's "Application sent successfully" page shows | advisor portal | once per application: a reload of the page does not send it again ([decision 7](../open-questions.md)) | none | with the page view | Your reports: Advisor Confirmation |
 
 ## Error codes
 
@@ -196,7 +196,7 @@ window.appEventData.push({
         "productInfo": {
           "productID": "G-4120-1",
           "name": "Group Term Life",
-          "category": "term-life",
+          "category": "LI",
           "underwritingClass": "si"
         },
         "quantity": 1,
@@ -206,7 +206,7 @@ window.appEventData.push({
         "productInfo": {
           "productID": "G-5210-1",
           "name": "Group Disability Income",
-          "category": "disability",
+          "category": "DI",
           "underwritingClass": "di"
         },
         "quantity": 1,
@@ -263,10 +263,10 @@ when no product is involved.
 | `application.product` | array | Required. For your reports. The products this event is about: the results, the products committed or removed, or the cart on a step. See [Products](../reference/products.md) | a list, or `[]` |
 | `application.product[n].productInfo.productID` | string | Required. For your reports. A stable product id: the G-number ([decision 14](../open-questions.md), answered) | `G-4120-1` |
 | `application.product[n].productInfo.name` | string | Required. Recommended. The product name as configured | `Group Term Life` |
-| `application.product[n].productInfo.category` | string | Required. Recommended. The product category | `term-life`, `disability` |
+| `application.product[n].productInfo.category` | string | Required. Recommended. The product category code | `LI`, `AD`, `DI`, `OO`, `HI` |
 | `application.product[n].productInfo.underwritingClass` | string or null | Required. Recommended. The product's underwriting class | `si`, `gi` |
 | `application.product[n].quantity` | integer | Required. Recommended. Always `1`: it never counts people | `1` |
-| `application.product[n].quickDecisionEligible` | boolean | Required. Recommended. Whether the product offers a quick decision | `true`, `false` |
+| `application.product[n].quickDecisionEligible` | boolean or null | Required. Recommended. Whether the product offers a quick decision; `null` when not known for the product | `true`, `false`, `null` |
 
 ## How to check it
 
