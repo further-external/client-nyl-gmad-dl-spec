@@ -263,10 +263,10 @@ when no product is involved.
 | `application.product` | array | Required. For your reports. The products this event is about: the results, the products committed or removed, or the cart on a step. See [Products](../reference/products.md) | a list, or `[]` |
 | `application.product[n].productInfo.productID` | string | Required. For your reports. A stable product id: the G-number ([decision 14](../open-questions.md), answered) | `G-4120-1` |
 | `application.product[n].productInfo.name` | string | Required. Recommended. The product name as configured | `Group Term Life` |
-| `application.product[n].productInfo.category` | string | Required. Recommended. Your product category code, as your catalog holds it | `LI`, `AD`, `DI`, `OO`, `HI` |
+| `application.product[n].productInfo.category` | string | Required. Recommended. The product category code | `LI`, `AD`, `DI`, `OO`, `HI` |
 | `application.product[n].productInfo.underwritingClass` | string or null | Required. Recommended. The product's underwriting class | `si`, `gi` |
 | `application.product[n].quantity` | integer | Required. Recommended. Always `1`: it never counts people | `1` |
-| `application.product[n].quickDecisionEligible` | boolean or null | Required. Recommended. Whether the product offers a quick decision; `null` when your product catalog does not hold it | `true`, `false`, `null` |
+| `application.product[n].quickDecisionEligible` | boolean or null | Required. Recommended. Whether the product offers a quick decision; `null` when not known for the product | `true`, `false`, `null` |
 
 ## How to check it
 

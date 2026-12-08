@@ -150,10 +150,10 @@ All details are sent every time; a detail that does not apply is `null`.
 | `application.product` | array | Required. For your reports. Every submitted product; carried on the product string | a list |
 | `application.product[n].productInfo.productID` | string | Required. Stable product id; the product-string identifier | `G-4120-1` |
 | `application.product[n].productInfo.name` | string | Recommended. Product name as configured | `Group Term Life` |
-| `application.product[n].productInfo.category` | string | Recommended. Your product category code; merchandising candidate | `LI` |
+| `application.product[n].productInfo.category` | string | Recommended. Product category code; merchandising candidate | `LI` |
 | `application.product[n].productInfo.underwritingClass` | string or null | Recommended. Underwriting class; merchandising candidate | `si`, `gi` |
 | `application.product[n].quantity` | integer | Recommended. Always `1`: it never counts people | `1` |
-| `application.product[n].quickDecisionEligible` | boolean or null | Recommended. Quick-decision offered, `null` when your catalog does not hold it; merchandising candidate | `true`, `false`, `null` |
+| `application.product[n].quickDecisionEligible` | boolean or null | Recommended. Quick-decision offered, `null` when not known for the product; merchandising candidate | `true`, `false`, `null` |
 
 ## How to check it
 

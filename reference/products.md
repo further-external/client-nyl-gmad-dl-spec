@@ -47,10 +47,10 @@ Application Started carries no products.
 |---|---|---|---|---|
 | `productInfo.productID` | yes | A stable product id, not the display name: the G-number ([decision 14](../open-questions.md), answered) | `G-4120-1` | Reports |
 | `productInfo.name` | yes | The product name as configured, the same for every association | `Group Term Life` | Recommended |
-| `productInfo.category` | yes | Your product category code, as your catalog holds it | `LI`, `AD`, `DI`, `OO`, `HI` | Recommended |
+| `productInfo.category` | yes | The product category code | `LI`, `AD`, `DI`, `OO`, `HI` | Recommended |
 | `productInfo.underwritingClass` | yes, or `null` | The product's underwriting class | `si`, `gi` | Recommended |
 | `quantity` | yes | **Always `1`.** It never counts people, which would reveal household size | `1` | Recommended |
-| `quickDecisionEligible` | yes, or `null` | Whether the product offers a quick decision; `null` when your product catalog does not hold it | `true`, `false`, `null` | Recommended |
+| `quickDecisionEligible` | yes, or `null` | Whether the product offers a quick decision; `null` when not known for the product | `true`, `false`, `null` | Recommended |
 
 **Never in a product item:** anything about the applicants, including who a product covers or how
 many people, and no price or benefit amount: they come from the applicant's own answers
